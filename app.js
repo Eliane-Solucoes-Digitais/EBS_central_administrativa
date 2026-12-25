@@ -284,8 +284,12 @@ async function loadDashboard() {
         ? licenseSnapshot.data()
         : null;
 
-      const licenseInfo = getLicense(license);
-
+const licenseInfo =
+  category === "Teste interno"
+    ? { label: "Teste interno", key: "none", paid: false }
+    : category === "Conta administrativa"
+      ? { label: "Conta administrativa", key: "none", paid: false }
+      : getLicense(license);
       if (
         category === "Cliente real" &&
         licenseInfo.paid
