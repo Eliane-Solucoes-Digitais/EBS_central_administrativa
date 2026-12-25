@@ -370,7 +370,7 @@ resumo.textContent = primeiroAcesso
   tabelaWrap.className = "table-wrap";
   tabelaWrap.append(tabela);
 
-  conteudo.append(titulo, fechar, tabelaWrap);
+  conteudo.append(titulo, resumo, fechar, tabelaWrap);
   janela.append(conteudo);
   document.body.append(janela);
 }
