@@ -82,7 +82,31 @@
 
     .button:hover { background: #60404d; }
 
+    input {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0 17px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    label { font-weight: bold; }
+
     .gold { color: #a78346; }
+
+    #loginArea {
+      max-width: 430px;
+      margin: 55px auto;
+    }
+
+    #errorMessage {
+      color: #b42318;
+      margin-top: 12px;
+    }
+
+    #adminPanel { display: none; }
 
     footer {
       text-align: center;
@@ -91,7 +115,11 @@
     }
 
     @media(max-width:600px) {
-      header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
     }
   </style>
 </head>
@@ -108,69 +136,190 @@
 
 <main>
 
-  <section class="card">
-    <h2>Bem-vinda à Central EBS</h2>
-    <p>Gerencie seus sistemas, clientes e licenças num único lugar.</p>
+  <section id="loginArea" class="card">
+    <h2>Acesso administrativo</h2>
+    <p>Área exclusiva da administração EBS.</p>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        autocomplete="username"
+        required
+        placeholder="Email administrativo"
+      >
+
+      <label for="password">Palavra-passe</label>
+      <input
+        type="password"
+        id="password"
+        autocomplete="current-password"
+        required
+        placeholder="A sua palavra-passe"
+      >
+
+      <button class="button" type="submit">
+        Entrar na Central
+      </button>
+
+      <p id="errorMessage" role="alert"></p>
+    </form>
   </section>
 
-  <section class="card">
-    <h2>Painel geral</h2>
+  <div id="adminPanel">
 
-    <div class="grid">
-      <div class="metric">
-        Clientes
-        <strong id="totalClients">—</strong>
+    <section class="card">
+      <h2>Bem-vinda à Central EBS</h2>
+      <p>Gerencie seus sistemas, clientes e licenças num único lugar.</p>
+      <button class="button" id="logoutButton">Terminar sessão</button>
+    </section>
+
+    <section class="card">
+      <h2>Painel geral</h2>
+
+      <div class="grid">
+        <div class="metric">
+          Clientes
+          <strong id="totalClients">—</strong>
+        </div>
+
+        <div class="metric">
+          Testes ativos
+          <strong id="activeTrials">—</strong>
+        </div>
+
+        <div class="metric">
+          Licenças pagas
+          <strong id="paidLicenses">—</strong>
+        </div>
       </div>
+    </section>
 
-      <div class="metric">
-        Testes ativos
-        <strong id="activeTrials">—</strong>
+    <section class="card">
+      <h2>Gestão de clientes</h2>
+      <p>Área reservada para cadastro e acompanhamento dos espaços.</p>
+      <div id="clientList">
+        A ligação aos dados será realizada na próxima etapa.
       </div>
+    </section>
 
-      <div class="metric">
-        Licenças pagas
-        <strong id="paidLicenses">—</strong>
+    <section class="card">
+      <h2>Meus sistemas</h2>
+
+      <div class="grid">
+        <div class="system">
+          <h3>EBS Beauty</h3>
+          <p>Gestão completa de espaços de beleza.</p>
+          <span class="gold">Sistema principal</span>
+        </div>
+
+        <div class="system">
+          <h3>EBS Beauty Essencial</h3>
+          <p>Agendamento e organização de salões.</p>
+          <a class="button"
+             href="https://eliane-solucoes-digitais.github.io/EBS_essencial_teste/"
+             target="_blank" rel="noopener">
+            Abrir sistema
+          </a>
+        </div>
+
+        <div class="system">
+          <h3>EBS Auto</h3>
+          <p>Gestão de lavagem automóvel.</p>
+          <span class="gold">Em desenvolvimento</span>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="card">
-    <h2>Gestão de clientes</h2>
-    <p>Área reservada para cadastro e acompanhamento dos espaços.</p>
-    <div id="clientList">
-      Os dados serão apresentados após a ligação segura ao Firebase.
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Meus sistemas</h2>
-
-    <div class="grid">
-      <div class="system">
-        <h3>EBS Beauty</h3>
-        <p>Gestão completa de espaços de beleza.</p>
-        <span class="gold">Sistema principal</span>
-      </div>
-
-      <div class="system">
-        <h3>EBS Beauty Essencial</h3>
-        <p>Agendamento e organização de salões.</p>
-        <a class="button" href="https://eliane-solucoes-digitais.github.io/EBS_essencial_teste/" target="_blank" rel="noopener">Abrir sistema</a>
-      </div>
-
-      <div class="system">
-        <h3>EBS Auto</h3>
-        <p>Gestão de lavagem automóvel.</p>
-        <span class="gold">Em desenvolvimento</span>
-      </div>
-    </div>
-  </section>
+  </div>
 
 </main>
 
 <footer>
   Eliane | Soluções Digitais · 2026
 </footer>
+
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBg5gMODOjb0uTlBXu_sZ-V2X-xLLQfo3s",
+    authDomain: "ebs-beauty-essencial-dev.firebaseapp.com",
+    projectId: "ebs-beauty-essencial-dev",
+    storageBucket: "ebs-beauty-essencial-dev.firebasestorage.app",
+    messagingSenderId: "247538792217",
+    appId: "1:247538792217:web:83549932a0c517d6087788"
+  };
+
+  const ADMIN_UID = "kUAEniwvuVVLTKcGdb0bmNuP1423";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const loginArea = document.getElementById("loginArea");
+  const adminPanel = document.getElementById("adminPanel");
+  const errorMessage = document.getElementById("errorMessage");
+
+  function showLogin(message = "") {
+    loginArea.style.display = "block";
+    adminPanel.style.display = "none";
+    errorMessage.textContent = message;
+  }
+
+  function showPanel() {
+    loginArea.style.display = "none";
+    adminPanel.style.display = "block";
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      showLogin();
+      return;
+    }
+
+    if (user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      showLogin("Acesso não autorizado.");
+      return;
+    }
+
+    showPanel();
+  });
+
+  document.getElementById("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    errorMessage.textContent = "A verificar acesso...";
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    try {
+      const result = await signInWithEmailAndPassword(auth, email, password);
+
+      if (result.user.uid !== ADMIN_UID) {
+        await signOut(auth);
+        showLogin("Esta conta não tem autorização administrativa.");
+      }
+    } catch (error) {
+      showLogin("Não foi possível entrar. Verifique o email e a palavra-passe.");
+      console.error(error);
+    }
+  });
+
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    await signOut(auth);
+    showLogin();
+  });
+</script>
 
 </body>
 </html>
