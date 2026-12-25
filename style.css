@@ -659,3 +659,66 @@ footer {
     flex: 1 1 100%;
   }
 }
+
+
+/* HISTÓRICO DE ACESSOS */
+
+.history-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.history-content {
+  background: #ffffff;
+  color: #30232a;
+  width: 100%;
+  max-width: 850px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.history-content h2 {
+  margin: 0 0 20px;
+  color: #432832;
+}
+
+.history-content .btn {
+  margin-bottom: 20px;
+}
+
+.history-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.history-content th,
+.history-content td {
+  padding: 12px;
+  border-bottom: 1px solid #e8e1e4;
+  text-align: left;
+}
+
+.history-content th {
+  background: #f5f0f2;
+  color: #432832;
+}
+
+@media (max-width: 600px) {
+  .history-content {
+    padding: 15px;
+  }
+
+  .history-content table {
+    font-size: 12px;
+  }
+}
+
