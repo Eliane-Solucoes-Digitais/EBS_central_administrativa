@@ -301,7 +301,17 @@ function mostrarHistorico(historico, nomeCliente) {
   conteudo.className = "history-content";
 
   const titulo = document.createElement("h2");
-  titulo.textContent = `Histórico — ${nomeCliente}`;
+titulo.textContent = `Histórico — ${nomeCliente}`;
+
+const primeiroAcesso = historico
+  .filter(evento => evento.occurredAt?.toDate)
+  .map(evento => evento.occurredAt.toDate())
+  .sort((a, b) => a - b)[0];
+
+const resumo = document.createElement("p");
+resumo.textContent = primeiroAcesso
+  ? `Primeiro acesso registado: ${primeiroAcesso.toLocaleDateString("pt-PT")}`
+  : "Primeiro acesso registado: —";
 
   const fechar = document.createElement("button");
   fechar.className = "btn btn-outline";
