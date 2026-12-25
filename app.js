@@ -336,7 +336,7 @@ function mostrarHistorico(historico, nomeCliente) {
     .addEventListener("click", () => janela.remove());
 }
   
-
+}
   
 
 
