@@ -13,7 +13,9 @@ import {
   collection,
   getDocs,
   doc,
-  getDoc
+  getDoc,
+  query,
+  orderBy
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* CONFIGURAÇÃO FIREBASE */
@@ -59,6 +61,27 @@ const licenseFilter = document.getElementById("licenseFilter");
 const visibleCount = document.getElementById("visibleCount");
 
 let allClients = [];
+
+async function carregarHistoricoCliente(clientId) {
+  const historicoRef = collection(
+    db,
+    "saloes",
+    clientId,
+    "historico_acessos"
+  );
+
+  const historicoQuery = query(
+    historicoRef,
+    orderBy("occurredAt", "desc")
+  );
+
+  const snapshot = await getDocs(historicoQuery);
+
+  return snapshot.docs.map(item => ({
+    id: item.id,
+    ...item.data()
+  }));
+}
 
 /* LOGIN */
 
