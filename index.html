@@ -251,6 +251,15 @@
     signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+    import {
+    getFirestore,
+    collection,
+    getDocs,
+    doc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  
   const firebaseConfig = {
     apiKey: "AIzaSyBg5gMODOjb0uTlBXu_sZ-V2X-xLLQfo3s",
     authDomain: "ebs-beauty-essencial-dev.firebaseapp.com",
@@ -264,6 +273,7 @@
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  const db = getFirestore(app);
 
   const loginArea = document.getElementById("loginArea");
   const adminPanel = document.getElementById("adminPanel");
@@ -280,6 +290,112 @@
     adminPanel.style.display = "block";
   }
 
+  
+async function loadDashboard() {
+  const clientList = document.getElementById("clientList");
+
+  clientList.textContent = "A carregar clientes e licenças...";
+
+  try {
+    const salonsSnapshot = await getDocs(collection(db, "saloes"));
+
+    let activeTrials = 0;
+    let paidLicenses = 0;
+
+    const rows = [];
+
+    for (const salonDoc of salonsSnapshot.docs) {
+      const salon = salonDoc.data();
+
+      const licenseRef = doc(
+        db,
+        "saloes",
+        salonDoc.id,
+        "licencas",
+        "estado"
+      );
+
+      const licenseSnapshot = await getDoc(licenseRef);
+
+      const license = licenseSnapshot.exists()
+        ? licenseSnapshot.data()
+        : null;
+
+      let licenseLabel = "Sem licença";
+
+      if (
+        license?.status === "active" &&
+        license?.paymentStatus === "paid"
+      ) {
+        paidLicenses++;
+        licenseLabel = "Licença paga";
+
+      } else if (
+        license?.status === "trial" &&
+        license?.paymentStatus === "pending"
+      ) {
+        const start = license.trialStartedAt?.toDate?.();
+
+        const trialValid =
+          start &&
+          Date.now() < start.getTime() + 7 * 24 * 60 * 60 * 1000;
+
+        if (trialValid) {
+          activeTrials++;
+          licenseLabel = "Teste ativo";
+        } else {
+          licenseLabel = "Teste expirado";
+        }
+      }
+
+      const salonName =
+        salon.name || salon.nome || "Espaço sem nome";
+
+      const item = document.createElement("div");
+      item.className = "system";
+      item.style.margin = "12px 0";
+
+      const name = document.createElement("strong");
+      name.textContent = salonName;
+
+      const status = document.createElement("p");
+      status.textContent = licenseLabel;
+
+      item.append(name, status);
+      rows.push(item);
+    }
+
+    document.getElementById("totalClients").textContent =
+      salonsSnapshot.size;
+
+    document.getElementById("activeTrials").textContent =
+      activeTrials;
+
+    document.getElementById("paidLicenses").textContent =
+      paidLicenses;
+
+    clientList.replaceChildren();
+
+    if (rows.length === 0) {
+      clientList.textContent = "Ainda não existem clientes registados.";
+    } else {
+      clientList.append(...rows);
+    }
+
+  } catch (error) {
+    console.error("Erro ao consultar Firestore:", error);
+
+    clientList.textContent =
+      "Não foi possível carregar os dados. Verifique as regras do Firestore.";
+
+    document.getElementById("totalClients").textContent = "—";
+    document.getElementById("activeTrials").textContent = "—";
+    document.getElementById("paidLicenses").textContent = "—";
+  }
+}
+
+
+  
   onAuthStateChanged(auth, async (user) => {
     if (!user) {
       showLogin();
@@ -293,6 +409,7 @@
     }
 
     showPanel();
+    await loadDashboard();
   });
 
   document.getElementById("loginForm").addEventListener("submit", async (event) => {
