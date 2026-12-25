@@ -367,6 +367,31 @@ function mostrarHistorico(historico, nomeCliente) {
 
   
 
+clientList.addEventListener("click", async event => {
+  const button = event.target.closest("button[data-client-id]");
+
+  if (!button) return;
+
+  const clientId = button.dataset.clientId;
+  const client = allClients.find(item => item.id === clientId);
+
+  if (!client) return;
+
+  button.disabled = true;
+  button.textContent = "A carregar...";
+
+  try {
+    const historico = await carregarHistoricoCliente(clientId);
+    mostrarHistorico(historico, client.name);
+  } catch (error) {
+    console.error("Erro ao carregar histórico:", error);
+    alert("Não foi possível carregar o histórico de acessos.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Ver histórico";
+  }
+});
+
   
 
 
