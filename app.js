@@ -196,8 +196,9 @@ function renderTable() {
       <thead>
         <tr>
           <th>Espaço / conta</th>
-          <th>Classificação</th>
-          <th>Estado da licença</th>
+        <th>Classificação</th>
+        <th>Estado da licença</th>
+        <th>Histórico de acessos</th>
         </tr>
       </thead>
       <tbody></tbody>
