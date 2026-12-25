@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -178,22 +177,32 @@
     <section class="card">
       <h2>Painel geral</h2>
 
-      <div class="grid">
-        <div class="metric">
-          Clientes
-          <strong id="totalClients">—</strong>
-        </div>
+     <div class="grid">
+  <div class="metric">
+    Clientes pagantes
+    <strong id="paidClients">0</strong>
+  </div>
 
-        <div class="metric">
-          Testes ativos
-          <strong id="activeTrials">—</strong>
-        </div>
+  <div class="metric">
+    Testes de clientes
+    <strong id="clientTests">0</strong>
+  </div>
 
-        <div class="metric">
-          Licenças pagas
-          <strong id="paidLicenses">—</strong>
-        </div>
-      </div>
+  <div class="metric">
+    Testes internos
+    <strong id="internalTests">0</strong>
+  </div>
+
+  <div class="metric">
+    Contas administrativas
+    <strong id="adminAccounts">0</strong>
+  </div>
+
+  <div class="metric">
+    Licenças pagas
+    <strong id="paidLicenses">0</strong>
+  </div>
+</div>
     </section>
 
     <section class="card">
@@ -271,6 +280,17 @@
 
   const ADMIN_UID = "kUAEniwvuVVLTKcGdb0bmNuP1423";
 
+  const CLIENT_TEST_IDS = [
+  "Ca3jRIxF5Xf5oEolivo6wcCOMjR2"
+];
+
+const INTERNAL_TEST_IDS = [
+  "principal",
+  "ycbBj9hd1qaIsZkX1qkVkXfjGmv2"
+];
+
+const REAL_CLIENT_IDS = [];
+  
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
@@ -291,26 +311,50 @@
   }
 
   
+
 async function loadDashboard() {
   const clientList = document.getElementById("clientList");
 
-  clientList.textContent = "A carregar clientes e licenças...";
+  clientList.textContent = "A carregar registos...";
 
   try {
     const salonsSnapshot = await getDocs(collection(db, "saloes"));
 
-    let activeTrials = 0;
+    let clientTests = 0;
+    let internalTests = 0;
+    let adminAccounts = 0;
+    let realClients = 0;
     let paidLicenses = 0;
 
     const rows = [];
 
     for (const salonDoc of salonsSnapshot.docs) {
+      const salonId = salonDoc.id;
       const salon = salonDoc.data();
+
+      let category = "Por classificar";
+
+      if (salonId === ADMIN_UID) {
+        category = "Conta administrativa";
+        adminAccounts++;
+
+      } else if (CLIENT_TEST_IDS.includes(salonId)) {
+        category = "Teste de cliente";
+        clientTests++;
+
+      } else if (INTERNAL_TEST_IDS.includes(salonId)) {
+        category = "Teste interno";
+        internalTests++;
+
+      } else if (REAL_CLIENT_IDS.includes(salonId)) {
+        category = "Cliente real";
+        realClients++;
+      }
 
       const licenseRef = doc(
         db,
         "saloes",
-        salonDoc.id,
+        salonId,
         "licencas",
         "estado"
       );
@@ -327,8 +371,11 @@ async function loadDashboard() {
         license?.status === "active" &&
         license?.paymentStatus === "paid"
       ) {
-        paidLicenses++;
         licenseLabel = "Licença paga";
+
+        if (REAL_CLIENT_IDS.includes(salonId)) {
+          paidLicenses++;
+        }
 
       } else if (
         license?.status === "trial" &&
@@ -340,36 +387,39 @@ async function loadDashboard() {
           start &&
           Date.now() < start.getTime() + 7 * 24 * 60 * 60 * 1000;
 
-        if (trialValid) {
-          activeTrials++;
-          licenseLabel = "Teste ativo";
-        } else {
-          licenseLabel = "Teste expirado";
-        }
+        licenseLabel = trialValid
+          ? "Teste ativo"
+          : "Teste expirado";
       }
-
-      const salonName =
-        salon.name || salon.nome || "Espaço sem nome";
 
       const item = document.createElement("div");
       item.className = "system";
       item.style.margin = "12px 0";
 
       const name = document.createElement("strong");
-      name.textContent = salonName;
+      name.textContent = salon.name || salon.nome || salonId;
+
+      const categoryText = document.createElement("p");
+      categoryText.textContent = category;
 
       const status = document.createElement("p");
       status.textContent = licenseLabel;
 
-      item.append(name, status);
+      item.append(name, categoryText, status);
       rows.push(item);
     }
 
-    document.getElementById("totalClients").textContent =
-      salonsSnapshot.size;
+    document.getElementById("paidClients").textContent =
+      realClients;
 
-    document.getElementById("activeTrials").textContent =
-      activeTrials;
+    document.getElementById("clientTests").textContent =
+      clientTests;
+
+    document.getElementById("internalTests").textContent =
+      internalTests;
+
+    document.getElementById("adminAccounts").textContent =
+      adminAccounts;
 
     document.getElementById("paidLicenses").textContent =
       paidLicenses;
@@ -377,7 +427,7 @@ async function loadDashboard() {
     clientList.replaceChildren();
 
     if (rows.length === 0) {
-      clientList.textContent = "Ainda não existem clientes registados.";
+      clientList.textContent = "Ainda não existem registos.";
     } else {
       clientList.append(...rows);
     }
@@ -387,13 +437,8 @@ async function loadDashboard() {
 
     clientList.textContent =
       "Não foi possível carregar os dados. Verifique as regras do Firestore.";
-
-    document.getElementById("totalClients").textContent = "—";
-    document.getElementById("activeTrials").textContent = "—";
-    document.getElementById("paidLicenses").textContent = "—";
   }
 }
-
 
   
   onAuthStateChanged(auth, async (user) => {
