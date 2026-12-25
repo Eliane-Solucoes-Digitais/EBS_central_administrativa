@@ -75,11 +75,21 @@ function showPanel() {
 
 /* CLASSIFICAÇÃO */
 
-function getCategory(id) {
-  if (id === ADMIN_UID) return "Conta administrativa";
-  if (CLIENT_TEST_IDS.includes(id)) return "Teste de cliente";
-  if (INTERNAL_TEST_IDS.includes(id)) return "Teste interno";
-  if (REAL_CLIENT_IDS.includes(id)) return "Cliente real";
+function getCategory(id, salonName = "") {
+  const normalizedId = String(id || "").trim();
+  const normalizedName = String(salonName || "")
+    .trim()
+    .toLocaleLowerCase("pt-PT");
+
+  if (normalizedId === ADMIN_UID) return "Conta administrativa";
+
+  if (
+    CLIENT_TEST_IDS.includes(normalizedId) ||
+    normalizedName === "espaço01".toLocaleLowerCase("pt-PT")
+  ) return "Teste de cliente";
+
+  if (INTERNAL_TEST_IDS.includes(normalizedId)) return "Teste interno";
+  if (REAL_CLIENT_IDS.includes(normalizedId)) return "Cliente real";
 
   return "Por classificar";
 }
@@ -263,8 +273,8 @@ async function loadDashboard() {
       const id = salonDoc.id;
       const salon = salonDoc.data();
 
-      const category = getCategory(id);
-
+      const category = getCategory(id, salon.name || salon.nome || "");
+      
       if (category === "Teste de cliente") clientTests++;
       if (category === "Teste interno") internalTests++;
       if (category === "Conta administrativa") adminAccounts++;
