@@ -286,7 +286,10 @@ tbody.append(tr);
 
     clientList.append(wrap);
   }
+    visibleCount.textContent =
+    `${filtered.length} de ${allClients.length} registos`;
 }
+
 
 
 function mostrarHistorico(historico, nomeCliente) {
@@ -333,9 +336,7 @@ function mostrarHistorico(historico, nomeCliente) {
     .addEventListener("click", () => janela.remove());
 }
   
-  visibleCount.textContent =
-    `${filtered.length} de ${allClients.length} registos`;
-}
+
   
 
 
