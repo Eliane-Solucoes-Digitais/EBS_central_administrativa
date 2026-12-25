@@ -237,8 +237,24 @@ function renderTable() {
 
       licenseCell.append(licenseTag);
 
-      tr.append(nameCell, categoryCell, licenseCell);
-      tbody.append(tr);
+const historyCell = document.createElement("td");
+
+const historyButton = document.createElement("button");
+historyButton.className = "btn btn-outline";
+historyButton.textContent = "Ver histórico";
+historyButton.dataset.clientId = client.id;
+historyButton.type = "button";
+
+historyCell.append(historyButton);
+
+tr.append(
+  nameCell,
+  categoryCell,
+  licenseCell,
+  historyCell
+);
+
+tbody.append(tr);
     });
 
     const wrap = document.createElement("div");
