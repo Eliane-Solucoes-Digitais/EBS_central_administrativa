@@ -1,487 +1,390 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#38232D">
+  <meta name="description" content="Painel privado de gestão dos sistemas, clientes e licenças EBS.">
   <title>EBS | Central Administrativa</title>
 
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f4f2;
-      color: #38232D;
-    }
-
-    header {
-      background: #38232D;
-      color: #D8B875;
-      padding: 25px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header h1 { margin: 0; font-size: 25px; }
-    header p { color: #fff; margin: 6px 0 0; }
-
-    main {
-      width: min(1100px, 92%);
-      margin: 35px auto;
-    }
-
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 3px 15px #0000000c;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-    }
-
-    .metric {
-      background: #f8f2e9;
-      padding: 22px;
-      border-radius: 10px;
-    }
-
-    .metric strong {
-      display: block;
-      font-size: 30px;
-      margin-top: 12px;
-      color: #805c37;
-    }
-
-    .system {
-      border: 1px solid #eee;
-      padding: 18px;
-      border-radius: 10px;
-    }
-
-    .system h3 { margin-top: 0; }
-
-    .button {
-      display: inline-block;
-      background: #38232D;
-      color: white;
-      padding: 12px 19px;
-      border-radius: 7px;
-      text-decoration: none;
-      border: 0;
-      cursor: pointer;
-    }
-
-    .button:hover { background: #60404d; }
-
-    input {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      margin: 10px 0 17px;
-      border: 1px solid #ddd;
-      border-radius: 7px;
-      font-size: 15px;
-    }
-
-    label { font-weight: bold; }
-
-    .gold { color: #a78346; }
-
-    #loginArea {
-      max-width: 430px;
-      margin: 55px auto;
-    }
-
-    #errorMessage {
-      color: #b42318;
-      margin-top: 12px;
-    }
-
-    #adminPanel { display: none; }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #777;
-    }
-
-    @media(max-width:600px) {
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-  <div>
-    <h1>EBS</h1>
-    <p>Eliane Beauty Systems</p>
-  </div>
-  <strong>Central Administrativa</strong>
-</header>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">EBS</div>
+      <div>
+        <div class="brand-name">Eliane Beauty Systems</div>
+        <div class="brand-sub">Gestão centralizada de soluções digitais</div>
+      </div>
+    </div>
 
-<main>
+    <div class="header-right">
+      <span class="header-label">CENTRAL ADMINISTRATIVA</span>
+      <span class="user-chip">E</span>
+    </div>
+  </header>
 
-  <section id="loginArea" class="card">
-    <h2>Acesso administrativo</h2>
-    <p>Área exclusiva da administração EBS.</p>
+  <!-- LOGIN -->
 
-    <form id="loginForm">
-      <label for="email">Email</label>
-      <input
-        type="email"
-        id="email"
-        autocomplete="username"
-        required
-        placeholder="Email administrativo"
-      >
+  <section id="loginArea" class="login-shell">
+    <div class="login-card">
+      <div class="eyebrow">Área reservada</div>
 
-      <label for="password">Palavra-passe</label>
-      <input
-        type="password"
-        id="password"
-        autocomplete="current-password"
-        required
-        placeholder="A sua palavra-passe"
-      >
+      <h1>Acesso administrativo</h1>
 
-      <button class="button" type="submit">
-        Entrar na Central
-      </button>
+      <p>
+        Entre para acompanhar os sistemas, clientes e licenças da EBS.
+      </p>
 
-      <p id="errorMessage" role="alert"></p>
-    </form>
+      <form id="loginForm">
+
+        <label for="email">Email administrativo</label>
+
+        <input
+          type="email"
+          id="email"
+          autocomplete="username"
+          required
+          placeholder="Email"
+        >
+
+        <label for="password">Palavra-passe</label>
+
+        <input
+          type="password"
+          id="password"
+          autocomplete="current-password"
+          required
+          placeholder="Palavra-passe"
+        >
+
+        <button class="btn btn-primary" type="submit">
+          Entrar na Central
+        </button>
+
+        <p id="errorMessage" role="alert"></p>
+
+      </form>
+    </div>
   </section>
+
+  <!-- PAINEL ADMINISTRATIVO -->
 
   <div id="adminPanel">
 
-    <section class="card">
-      <h2>Bem-vinda à Central EBS</h2>
-      <p>Gerencie seus sistemas, clientes e licenças num único lugar.</p>
-      <button class="button" id="logoutButton">Terminar sessão</button>
-    </section>
+    <div class="app-layout">
 
-    <section class="card">
-      <h2>Painel geral</h2>
+      <!-- MENU LATERAL -->
 
-     <div class="grid">
-  <div class="metric">
-    Clientes pagantes
-    <strong id="paidClients">0</strong>
-  </div>
+      <aside class="sidebar">
 
-  <div class="metric">
-    Testes de clientes
-    <strong id="clientTests">0</strong>
-  </div>
+        <div class="side-caption">Menu principal</div>
 
-  <div class="metric">
-    Testes internos
-    <strong id="internalTests">0</strong>
-  </div>
+        <a class="nav-link active" href="#overview">
+          <span class="nav-icon">▦</span>
+          Visão geral
+        </a>
 
-  <div class="metric">
-    Contas administrativas
-    <strong id="adminAccounts">0</strong>
-  </div>
+        <a class="nav-link" href="#clients">
+          <span class="nav-icon">♙</span>
+          Clientes e licenças
+        </a>
 
-  <div class="metric">
-    Licenças pagas
-    <strong id="paidLicenses">0</strong>
-  </div>
-</div>
-    </section>
+        <a class="nav-link" href="#systems">
+          <span class="nav-icon">◇</span>
+          Meus sistemas
+        </a>
 
-    <section class="card">
-      <h2>Gestão de clientes</h2>
-      <p>Área reservada para cadastro e acompanhamento dos espaços.</p>
-      <div id="clientList">
-        A ligação aos dados será realizada na próxima etapa.
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Meus sistemas</h2>
-
-      <div class="grid">
-        <div class="system">
-          <h3>EBS Beauty</h3>
-          <p>Gestão completa de espaços de beleza.</p>
-          <span class="gold">Sistema principal</span>
+        <div class="sidebar-note">
+          Central de controlo EBS
+          <br>
+          Área privada da administração.
         </div>
 
-        <div class="system">
-          <h3>EBS Beauty Essencial</h3>
-          <p>Agendamento e organização de salões.</p>
-          <a class="button"
-             href="https://eliane-solucoes-digitais.github.io/EBS_essencial_teste/"
-             target="_blank" rel="noopener">
-            Abrir sistema
-          </a>
-        </div>
+      </aside>
 
-        <div class="system">
-          <h3>EBS Auto</h3>
-          <p>Gestão de lavagem automóvel.</p>
-          <span class="gold">Em desenvolvimento</span>
-        </div>
-      </div>
-    </section>
+      <!-- CONTEÚDO PRINCIPAL -->
+
+      <main class="main-content">
+
+        <section class="page-heading" id="overview">
+
+          <div>
+            <div class="eyebrow">Resumo da operação</div>
+
+            <h1>Bem-vinda à Central EBS</h1>
+
+            <p class="page-description">
+              Acompanhe os seus clientes, períodos de teste e licenças num só lugar.
+            </p>
+          </div>
+
+          <button
+            class="btn btn-outline"
+            id="logoutButton"
+            type="button"
+          >
+            Terminar sessão ↗
+          </button>
+
+        </section>
+
+        <!-- INDICADORES -->
+
+        <section class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Clientes pagantes</span>
+              <span class="stat-symbol">♙</span>
+            </div>
+
+            <div class="stat-value" id="paidClients">0</div>
+
+            <div class="stat-foot">
+              Clientes reais registados
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Testes de clientes</span>
+              <span class="stat-symbol">◷</span>
+            </div>
+
+            <div class="stat-value" id="clientTests">0</div>
+
+            <div class="stat-foot">
+              Contas em avaliação
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Testes internos</span>
+              <span class="stat-symbol">⌘</span>
+            </div>
+
+            <div class="stat-value" id="internalTests">0</div>
+
+            <div class="stat-foot">
+              Ambientes de validação
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Contas administrativas</span>
+              <span class="stat-symbol">⚙</span>
+            </div>
+
+            <div class="stat-value" id="adminAccounts">0</div>
+
+            <div class="stat-foot">
+              Acessos de administração
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Licenças pagas</span>
+              <span class="stat-symbol">✓</span>
+            </div>
+
+            <div class="stat-value" id="paidLicenses">0</div>
+
+            <div class="stat-foot">
+              Licenças de clientes reais
+            </div>
+          </article>
+
+        </section>
+
+        <!-- GESTÃO DE CLIENTES -->
+
+        <section class="panel" id="clients">
+
+          <div class="panel-head">
+
+            <div>
+              <h2 class="panel-title">
+                Clientes e licenças
+              </h2>
+
+              <p class="panel-subtitle">
+                Consulte e filtre os espaços registados na plataforma.
+              </p>
+            </div>
+
+            <span class="count-pill" id="visibleCount">
+              A carregar...
+            </span>
+
+          </div>
+
+          <!-- PESQUISA E FILTROS -->
+
+          <div class="toolbar">
+
+            <div class="search-wrap">
+
+              <span class="search-icon">⌕</span>
+
+              <input
+                class="field"
+                id="searchClients"
+                type="search"
+                placeholder="Pesquisar por nome ou ID..."
+                aria-label="Pesquisar clientes"
+              >
+
+            </div>
+
+            <select
+              class="field"
+              id="categoryFilter"
+              aria-label="Filtrar por classificação"
+            >
+
+              <option value="">
+                Todas as classificações
+              </option>
+
+              <option>Cliente real</option>
+              <option>Teste de cliente</option>
+              <option>Teste interno</option>
+              <option>Conta administrativa</option>
+              <option>Por classificar</option>
+
+            </select>
+
+            <select
+              class="field"
+              id="licenseFilter"
+              aria-label="Filtrar por licença"
+            >
+
+              <option value="">
+                Todos os estados
+              </option>
+
+              <option value="trial">Teste ativo</option>
+              <option value="expired">Teste expirado</option>
+              <option value="paid">Licença paga</option>
+              <option value="none">Sem licença</option>
+
+            </select>
+
+          </div>
+
+          <div id="clientList">
+            <div class="empty-state">
+              A carregar dados...
+            </div>
+          </div>
+
+          <div class="table-footer">
+
+            <span>
+              Dados consultados diretamente no Firestore.
+            </span>
+
+            <span>
+              Central EBS · Administração
+            </span>
+
+          </div>
+
+        </section>
+
+        <!-- SISTEMAS -->
+
+        <section class="panel" id="systems">
+
+          <div class="panel-head">
+
+            <div>
+              <h2 class="panel-title">
+                Os meus sistemas
+              </h2>
+
+              <p class="panel-subtitle">
+                Acesso rápido às soluções do ecossistema EBS.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="system-grid">
+
+            <article class="system-card">
+
+              <h3>EBS Beauty</h3>
+
+              <p>
+                Gestão completa de espaços de beleza.
+              </p>
+
+              <span class="system-status">
+                Sistema principal
+              </span>
+
+            </article>
+
+            <article class="system-card">
+
+              <h3>EBS Beauty Essencial</h3>
+
+              <p>
+                Agendamento e organização de salões.
+              </p>
+
+              <a
+                class="btn btn-primary"
+                href="https://eliane-solucoes-digitais.github.io/EBS_essencial_teste/"
+                target="_blank"
+                rel="noopener"
+              >
+                Abrir sistema ↗
+              </a>
+
+            </article>
+
+            <article class="system-card">
+
+              <h3>EBS Auto</h3>
+
+              <p>
+                Gestão de lavagem automóvel.
+              </p>
+
+              <span class="system-status">
+                Em desenvolvimento
+              </span>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <footer>
+          Eliane | Soluções Digitais · 2026
+        </footer>
+
+      </main>
+
+    </div>
 
   </div>
 
-</main>
+  <!-- JAVASCRIPT -->
 
-<footer>
-  Eliane | Soluções Digitais · 2026
-</footer>
-
-<script type="module">
-  import { initializeApp }
-    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    onAuthStateChanged,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-    import {
-    getFirestore,
-    collection,
-    getDocs,
-    doc,
-    getDoc
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  
-  const firebaseConfig = {
-    apiKey: "AIzaSyBg5gMODOjb0uTlBXu_sZ-V2X-xLLQfo3s",
-    authDomain: "ebs-beauty-essencial-dev.firebaseapp.com",
-    projectId: "ebs-beauty-essencial-dev",
-    storageBucket: "ebs-beauty-essencial-dev.firebasestorage.app",
-    messagingSenderId: "247538792217",
-    appId: "1:247538792217:web:83549932a0c517d6087788"
-  };
-
-  const ADMIN_UID = "kUAEniwvuVVLTKcGdb0bmNuP1423";
-
-  const CLIENT_TEST_IDS = [
-  "Ca3jRIxF5Xf5oEolivo6wcCOMjR2"
-];
-
-const INTERNAL_TEST_IDS = [
-  "principal",
-  "ycbBj9hd1qaIsZkX1qkVkXfjGmv2"
-];
-
-const REAL_CLIENT_IDS = [];
-  
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  const loginArea = document.getElementById("loginArea");
-  const adminPanel = document.getElementById("adminPanel");
-  const errorMessage = document.getElementById("errorMessage");
-
-  function showLogin(message = "") {
-    loginArea.style.display = "block";
-    adminPanel.style.display = "none";
-    errorMessage.textContent = message;
-  }
-
-  function showPanel() {
-    loginArea.style.display = "none";
-    adminPanel.style.display = "block";
-  }
-
-  
-
-async function loadDashboard() {
-  const clientList = document.getElementById("clientList");
-
-  clientList.textContent = "A carregar registos...";
-
-  try {
-    const salonsSnapshot = await getDocs(collection(db, "saloes"));
-
-    let clientTests = 0;
-    let internalTests = 0;
-    let adminAccounts = 0;
-    let realClients = 0;
-    let paidLicenses = 0;
-
-    const rows = [];
-
-    for (const salonDoc of salonsSnapshot.docs) {
-      const salonId = salonDoc.id;
-      const salon = salonDoc.data();
-
-      let category = "Por classificar";
-
-      if (salonId === ADMIN_UID) {
-        category = "Conta administrativa";
-        adminAccounts++;
-
-      } else if (CLIENT_TEST_IDS.includes(salonId)) {
-        category = "Teste de cliente";
-        clientTests++;
-
-      } else if (INTERNAL_TEST_IDS.includes(salonId)) {
-        category = "Teste interno";
-        internalTests++;
-
-      } else if (REAL_CLIENT_IDS.includes(salonId)) {
-        category = "Cliente real";
-        realClients++;
-      }
-
-      const licenseRef = doc(
-        db,
-        "saloes",
-        salonId,
-        "licencas",
-        "estado"
-      );
-
-      const licenseSnapshot = await getDoc(licenseRef);
-
-      const license = licenseSnapshot.exists()
-        ? licenseSnapshot.data()
-        : null;
-
-      let licenseLabel = "Sem licença";
-
-      if (
-        license?.status === "active" &&
-        license?.paymentStatus === "paid"
-      ) {
-        licenseLabel = "Licença paga";
-
-        if (REAL_CLIENT_IDS.includes(salonId)) {
-          paidLicenses++;
-        }
-
-      } else if (
-        license?.status === "trial" &&
-        license?.paymentStatus === "pending"
-      ) {
-        const start = license.trialStartedAt?.toDate?.();
-
-        const trialValid =
-          start &&
-          Date.now() < start.getTime() + 7 * 24 * 60 * 60 * 1000;
-
-        licenseLabel = trialValid
-          ? "Teste ativo"
-          : "Teste expirado";
-      }
-
-      const item = document.createElement("div");
-      item.className = "system";
-      item.style.margin = "12px 0";
-
-      const name = document.createElement("strong");
-      name.textContent = salon.name || salon.nome || salonId;
-
-      const categoryText = document.createElement("p");
-      categoryText.textContent = category;
-
-      const status = document.createElement("p");
-      status.textContent = licenseLabel;
-
-      item.append(name, categoryText, status);
-      rows.push(item);
-    }
-
-    document.getElementById("paidClients").textContent =
-      realClients;
-
-    document.getElementById("clientTests").textContent =
-      clientTests;
-
-    document.getElementById("internalTests").textContent =
-      internalTests;
-
-    document.getElementById("adminAccounts").textContent =
-      adminAccounts;
-
-    document.getElementById("paidLicenses").textContent =
-      paidLicenses;
-
-    clientList.replaceChildren();
-
-    if (rows.length === 0) {
-      clientList.textContent = "Ainda não existem registos.";
-    } else {
-      clientList.append(...rows);
-    }
-
-  } catch (error) {
-    console.error("Erro ao consultar Firestore:", error);
-
-    clientList.textContent =
-      "Não foi possível carregar os dados. Verifique as regras do Firestore.";
-  }
-}
-
-  
-  onAuthStateChanged(auth, async (user) => {
-    if (!user) {
-      showLogin();
-      return;
-    }
-
-    if (user.uid !== ADMIN_UID) {
-      await signOut(auth);
-      showLogin("Acesso não autorizado.");
-      return;
-    }
-
-    showPanel();
-    await loadDashboard();
-  });
-
-  document.getElementById("loginForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    errorMessage.textContent = "A verificar acesso...";
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    try {
-      const result = await signInWithEmailAndPassword(auth, email, password);
-
-      if (result.user.uid !== ADMIN_UID) {
-        await signOut(auth);
-        showLogin("Esta conta não tem autorização administrativa.");
-      }
-    } catch (error) {
-      showLogin("Não foi possível entrar. Verifique o email e a palavra-passe.");
-      console.error(error);
-    }
-  });
-
-  document.getElementById("logoutButton").addEventListener("click", async () => {
-    await signOut(auth);
-    showLogin();
-  });
-</script>
+  <script type="module" src="app.js"></script>
 
 </body>
 </html>
