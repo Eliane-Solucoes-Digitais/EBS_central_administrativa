@@ -287,6 +287,7 @@ tbody.append(tr);
     clientList.append(wrap);
   }
 
+
 function mostrarHistorico(historico, nomeCliente) {
   const linhas = historico.length
     ? historico.map(evento => {
@@ -334,6 +335,8 @@ function mostrarHistorico(historico, nomeCliente) {
   visibleCount.textContent =
     `${filtered.length} de ${allClients.length} registos`;
 }
+  
+
 
 /* CARREGAR DADOS */
 
