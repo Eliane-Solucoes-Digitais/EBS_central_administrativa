@@ -286,6 +286,7 @@ tbody.append(tr);
 
     clientList.append(wrap);
   }
+}
 
 
 function mostrarHistorico(historico, nomeCliente) {
