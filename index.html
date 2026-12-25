@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#38232D">
+  <title>EBS | Central Administrativa</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f4f2;
+      color: #38232D;
+    }
+
+    header {
+      background: #38232D;
+      color: #D8B875;
+      padding: 25px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 { margin: 0; font-size: 25px; }
+    header p { color: #fff; margin: 6px 0 0; }
+
+    main {
+      width: min(1100px, 92%);
+      margin: 35px auto;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 15px #0000000c;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .metric {
+      background: #f8f2e9;
+      padding: 22px;
+      border-radius: 10px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 30px;
+      margin-top: 12px;
+      color: #805c37;
+    }
+
+    .system {
+      border: 1px solid #eee;
+      padding: 18px;
+      border-radius: 10px;
+    }
+
+    .system h3 { margin-top: 0; }
+
+    .button {
+      display: inline-block;
+      background: #38232D;
+      color: white;
+      padding: 12px 19px;
+      border-radius: 7px;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .button:hover { background: #60404d; }
+
+    .gold { color: #a78346; }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+    }
+
+    @media(max-width:600px) {
+      header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1>EBS</h1>
+    <p>Eliane Beauty Systems</p>
+  </div>
+  <strong>Central Administrativa</strong>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Bem-vinda à Central EBS</h2>
+    <p>Gerencie seus sistemas, clientes e licenças num único lugar.</p>
+  </section>
+
+  <section class="card">
+    <h2>Painel geral</h2>
+
+    <div class="grid">
+      <div class="metric">
+        Clientes
+        <strong id="totalClients">—</strong>
+      </div>
+
+      <div class="metric">
+        Testes ativos
+        <strong id="activeTrials">—</strong>
+      </div>
+
+      <div class="metric">
+        Licenças pagas
+        <strong id="paidLicenses">—</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Gestão de clientes</h2>
+    <p>Área reservada para cadastro e acompanhamento dos espaços.</p>
+    <div id="clientList">
+      Os dados serão apresentados após a ligação segura ao Firebase.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Meus sistemas</h2>
+
+    <div class="grid">
+      <div class="system">
+        <h3>EBS Beauty</h3>
+        <p>Gestão completa de espaços de beleza.</p>
+        <span class="gold">Sistema principal</span>
+      </div>
+
+      <div class="system">
+        <h3>EBS Beauty Essencial</h3>
+        <p>Agendamento e organização de salões.</p>
+        <a class="button" href="https://eliane-solucoes-digitais.github.io/EBS_essencial_teste/" target="_blank" rel="noopener">Abrir sistema</a>
+      </div>
+
+      <div class="system">
+        <h3>EBS Auto</h3>
+        <p>Gestão de lavagem automóvel.</p>
+        <span class="gold">Em desenvolvimento</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Eliane | Soluções Digitais · 2026
+</footer>
+
+</body>
+</html>
