@@ -292,49 +292,79 @@ tbody.append(tr);
 
 
 
+
 function mostrarHistorico(historico, nomeCliente) {
-  const linhas = historico.length
-    ? historico.map(evento => {
-        const data = evento.occurredAt?.toDate?.();
-
-        return `
-          <tr>
-            <td>${data ? data.toLocaleDateString("pt-PT") : "—"}</td>
-            <td>${data ? data.toLocaleTimeString("pt-PT") : "—"}</td>
-            <td>${evento.eventType === "login" ? "Entrada" : evento.eventType}</td>
-            <td>${evento.sessionId || "—"}</td>
-          </tr>
-        `;
-      }).join("")
-    : `<tr><td colspan="4">Nenhum acesso registado.</td></tr>`;
-
   const janela = document.createElement("div");
   janela.className = "history-modal";
-  janela.innerHTML = `
-    <div class="history-content">
-      <h2>Histórico — ${nomeCliente}</h2>
-      <button class="btn btn-outline" id="fecharHistorico">Fechar</button>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Data</th>
-              <th>Hora</th>
-              <th>Evento</th>
-              <th>Sessão</th>
-            </tr>
-          </thead>
-          <tbody>${linhas}</tbody>
-        </table>
-      </div>
-    </div>
-  `;
 
+  const conteudo = document.createElement("div");
+  conteudo.className = "history-content";
+
+  const titulo = document.createElement("h2");
+  titulo.textContent = `Histórico — ${nomeCliente}`;
+
+  const fechar = document.createElement("button");
+  fechar.className = "btn btn-outline";
+  fechar.textContent = "Fechar";
+  fechar.type = "button";
+  fechar.addEventListener("click", () => janela.remove());
+
+  const tabela = document.createElement("table");
+  const cabecalho = document.createElement("thead");
+  const linhaCabecalho = document.createElement("tr");
+
+  ["Data", "Hora", "Evento", "Sessão"].forEach(texto => {
+    const th = document.createElement("th");
+    th.textContent = texto;
+    linhaCabecalho.append(th);
+  });
+
+  cabecalho.append(linhaCabecalho);
+
+  const corpo = document.createElement("tbody");
+
+  if (historico.length === 0) {
+    const linha = document.createElement("tr");
+    const celula = document.createElement("td");
+    celula.colSpan = 4;
+    celula.textContent = "Nenhum acesso registado.";
+    linha.append(celula);
+    corpo.append(linha);
+  } else {
+    historico.forEach(evento => {
+      const linha = document.createElement("tr");
+      const data = evento.occurredAt?.toDate?.();
+
+      const valores = [
+        data ? data.toLocaleDateString("pt-PT") : "—",
+        data ? data.toLocaleTimeString("pt-PT") : "—",
+        evento.eventType === "login" ? "Entrada" :
+        evento.eventType === "logout" ? "Saída" :
+        evento.eventType || "—",
+        evento.sessionId || "—"
+      ];
+
+      valores.forEach(valor => {
+        const celula = document.createElement("td");
+        celula.textContent = String(valor);
+        linha.append(celula);
+      });
+
+      corpo.append(linha);
+    });
+  }
+
+  tabela.append(cabecalho, corpo);
+
+  const tabelaWrap = document.createElement("div");
+  tabelaWrap.className = "table-wrap";
+  tabelaWrap.append(tabela);
+
+  conteudo.append(titulo, fechar, tabelaWrap);
+  janela.append(conteudo);
   document.body.append(janela);
-
-  janela.querySelector("#fecharHistorico")
-    .addEventListener("click", () => janela.remove());
 }
+
   
 
   
