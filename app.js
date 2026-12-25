@@ -287,6 +287,50 @@ tbody.append(tr);
     clientList.append(wrap);
   }
 
+function mostrarHistorico(historico, nomeCliente) {
+  const linhas = historico.length
+    ? historico.map(evento => {
+        const data = evento.occurredAt?.toDate?.();
+
+        return `
+          <tr>
+            <td>${data ? data.toLocaleDateString("pt-PT") : "—"}</td>
+            <td>${data ? data.toLocaleTimeString("pt-PT") : "—"}</td>
+            <td>${evento.eventType === "login" ? "Entrada" : evento.eventType}</td>
+            <td>${evento.sessionId || "—"}</td>
+          </tr>
+        `;
+      }).join("")
+    : `<tr><td colspan="4">Nenhum acesso registado.</td></tr>`;
+
+  const janela = document.createElement("div");
+  janela.className = "history-modal";
+  janela.innerHTML = `
+    <div class="history-content">
+      <h2>Histórico — ${nomeCliente}</h2>
+      <button class="btn btn-outline" id="fecharHistorico">Fechar</button>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Hora</th>
+              <th>Evento</th>
+              <th>Sessão</th>
+            </tr>
+          </thead>
+          <tbody>${linhas}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.body.append(janela);
+
+  janela.querySelector("#fecharHistorico")
+    .addEventListener("click", () => janela.remove());
+}
+  
   visibleCount.textContent =
     `${filtered.length} de ${allClients.length} registos`;
 }
