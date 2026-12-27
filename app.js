@@ -293,7 +293,7 @@ tbody.append(tr);
 
 
 
-function mostrarHistorico(historico, nomeCliente) {
+function mostrarHistorico(historico, nomeCliente, createdAt) {
   const janela = document.createElement("div");
   janela.className = "history-modal";
 
@@ -302,6 +302,14 @@ function mostrarHistorico(historico, nomeCliente) {
 
   const titulo = document.createElement("h2");
 titulo.textContent = `Histórico — ${nomeCliente}`;
+
+  const dataCriacao = document.createElement("p");
+
+const dataCriacaoFormatada = createdAt?.toDate
+  ? createdAt.toDate().toLocaleDateString("pt-PT")
+  : "Data histórica a confirmar";
+
+dataCriacao.textContent = `Data de criação da conta: ${dataCriacaoFormatada}`;
 
 const primeiroAcesso = historico
   .filter(evento => evento.occurredAt?.toDate)
@@ -395,7 +403,7 @@ resumo.textContent =
   tabelaWrap.className = "table-wrap";
   tabelaWrap.append(tabela);
 
-  conteudo.append(titulo, resumo, fechar, tabelaWrap);
+conteudo.append(titulo, dataCriacao, resumo, fechar, tabelaWrap);
   janela.append(conteudo);
   document.body.append(janela);
 }
