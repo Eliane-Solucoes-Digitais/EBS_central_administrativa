@@ -425,7 +425,7 @@ clientList.addEventListener("click", async event => {
 
   try {
     const historico = await carregarHistoricoCliente(clientId);
-    mostrarHistorico(historico, client.name);
+mostrarHistorico(historico, client.name, client.createdAt);
   } catch (error) {
     console.error("Erro ao carregar histórico:", error);
     alert("Não foi possível carregar o histórico de acessos.");
