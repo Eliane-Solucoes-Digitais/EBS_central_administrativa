@@ -486,13 +486,16 @@ const licenseInfo =
         paidLicenses++;
       }
 
-      records.push({
-        id,
-        name: salon.name || salon.nome || id,
-        category,
-        licenseLabel: licenseInfo.label,
-        licenseKey: licenseInfo.key
-      });
+      
+records.push({
+  id,
+  name: salon.name || salon.nome || id,
+  category,
+  licenseLabel: licenseInfo.label,
+  licenseKey: licenseInfo.key,
+  createdAt: salon.createdAt || null
+});
+
     }
 
     document.getElementById("paidClients").textContent =
