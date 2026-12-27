@@ -308,10 +308,29 @@ const primeiroAcesso = historico
   .map(evento => evento.occurredAt.toDate())
   .sort((a, b) => a - b)[0];
 
+
+const ultimoAcesso = historico
+  .filter(evento =>
+    evento.eventType === "login" &&
+    evento.occurredAt?.toDate
+  )
+  .map(evento => evento.occurredAt.toDate())
+  .sort((a, b) => b - a)[0];
+
 const resumo = document.createElement("p");
-resumo.textContent = primeiroAcesso
-  ? `Primeiro acesso registado: ${primeiroAcesso.toLocaleDateString("pt-PT")}`
-  : "Primeiro acesso registado: —";
+
+resumo.textContent =
+  `Primeiro acesso: ${
+    primeiroAcesso
+      ? primeiroAcesso.toLocaleDateString("pt-PT")
+      : "—"
+  } | Último acesso: ${
+    ultimoAcesso
+      ? ultimoAcesso.toLocaleDateString("pt-PT") + " às " +
+        ultimoAcesso.toLocaleTimeString("pt-PT")
+      : "—"
+  }`;
+
 
   const fechar = document.createElement("button");
   fechar.className = "btn btn-outline";
