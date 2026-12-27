@@ -317,6 +317,11 @@ const ultimoAcesso = historico
   .map(evento => evento.occurredAt.toDate())
   .sort((a, b) => b - a)[0];
 
+
+const totalEntradas = historico.filter(
+  evento => evento.eventType === "login"
+).length;
+
 const resumo = document.createElement("p");
 
 resumo.textContent =
@@ -329,7 +334,8 @@ resumo.textContent =
       ? ultimoAcesso.toLocaleDateString("pt-PT") + " às " +
         ultimoAcesso.toLocaleTimeString("pt-PT")
       : "—"
-  }`;
+  } | Total de entradas: ${totalEntradas}`;
+
 
 
   const fechar = document.createElement("button");
