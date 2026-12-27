@@ -401,8 +401,10 @@ const valores = [
   data ? data.toLocaleDateString("pt-PT") : "—",
   data ? data.toLocaleTimeString("pt-PT") : "—",
   evento.eventType === "login" ? "Entrada" :
-  evento.eventType === "logout" ? "Saída" :
-  evento.eventType || "—",
+evento.eventType === "logout" ? "Saída" :
+evento.eventType === "session_interrupted" ? "Sessão interrompida" :
+evento.eventType === "session_expired" ? "Sessão expirada" :
+evento.eventType || "—",
   duracao,
   evento.sessionId || "—"
 ];
