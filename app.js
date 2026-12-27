@@ -356,8 +356,8 @@ resumo.textContent =
   const cabecalho = document.createElement("thead");
   const linhaCabecalho = document.createElement("tr");
 
-  ["Data", "Hora", "Evento", "Sessão"].forEach(texto => {
-    const th = document.createElement("th");
+["Data", "Hora", "Evento", "Duração", "Sessão"].forEach(texto => {
+  const th = document.createElement("th");
     th.textContent = texto;
     linhaCabecalho.append(th);
   });
@@ -378,14 +378,34 @@ resumo.textContent =
       const linha = document.createElement("tr");
       const data = evento.occurredAt?.toDate?.();
 
-      const valores = [
-        data ? data.toLocaleDateString("pt-PT") : "—",
-        data ? data.toLocaleTimeString("pt-PT") : "—",
-        evento.eventType === "login" ? "Entrada" :
-        evento.eventType === "logout" ? "Saída" :
-        evento.eventType || "—",
-        evento.sessionId || "—"
-      ];
+     const eventoPar = historico.find(item =>
+  item.sessionId === evento.sessionId &&
+  item.eventType !== evento.eventType &&
+  item.occurredAt?.toDate
+);
+
+let duracao = "Em curso";
+
+if (eventoPar && data) {
+  const dataPar = eventoPar.occurredAt.toDate();
+  const diferenca = Math.abs(data.getTime() - dataPar.getTime());
+
+  const horas = Math.floor(diferenca / 3600000);
+  const minutos = Math.floor((diferenca % 3600000) / 60000);
+  const segundos = Math.floor((diferenca % 60000) / 1000);
+
+  duracao = `${horas}h ${minutos}min ${segundos}s`;
+}
+
+const valores = [
+  data ? data.toLocaleDateString("pt-PT") : "—",
+  data ? data.toLocaleTimeString("pt-PT") : "—",
+  evento.eventType === "login" ? "Entrada" :
+  evento.eventType === "logout" ? "Saída" :
+  evento.eventType || "—",
+  duracao,
+  evento.sessionId || "—"
+];
 
       valores.forEach(valor => {
         const celula = document.createElement("td");
