@@ -223,6 +223,7 @@ function renderTable() {
         <th>Classificação</th>
         <th>Estado da licença</th>
         <th>Histórico de acessos</th>
+<th>Ações</th>
         </tr>
       </thead>
       <tbody></tbody>
