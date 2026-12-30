@@ -478,7 +478,47 @@ mostrarHistorico(historico, client.name, client.createdAt);
   }
 });
 
-  
+
+clientList.addEventListener("click", async event => {
+  const button = event.target.closest("button[data-activate-id]");
+
+  if (!button) return;
+
+  const clientId = button.dataset.activateId;
+  const client = allClients.find(item => item.id === clientId);
+
+  if (!client) return;
+
+  const confirmed = confirm(
+    `Confirma que o pagamento de ${client.name} foi recebido e deseja ativar a licença?`
+  );
+
+  if (!confirmed) return;
+
+  button.disabled = true;
+  button.textContent = "A ativar...";
+
+  try {
+    await updateDoc(
+      doc(db, "saloes", clientId, "licencas", "estado"),
+      {
+        status: "active",
+        paymentStatus: "paid"
+      }
+    );
+
+    alert("Licença ativada com sucesso!");
+
+    await loadDashboard();
+
+  } catch (error) {
+    console.error("Erro ao ativar licença:", error);
+    alert("Não foi possível ativar a licença. Verifique as permissões e tente novamente.");
+
+    button.disabled = false;
+    button.textContent = "Ativar licença";
+  }
+});  
 
 
 /* CARREGAR DADOS */
