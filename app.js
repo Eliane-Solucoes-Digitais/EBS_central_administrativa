@@ -272,11 +272,30 @@ historyButton.type = "button";
 
 historyCell.append(historyButton);
 
+      const actionsCell = document.createElement("td");
+
+if (
+  client.category === "Teste de cliente" ||
+  client.category === "Cliente real"
+) {
+  if (client.licenseKey !== "paid") {
+    const activateButton = document.createElement("button");
+
+    activateButton.className = "btn btn-primary";
+    activateButton.textContent = "Ativar licença";
+    activateButton.dataset.activateId = client.id;
+    activateButton.type = "button";
+
+    actionsCell.append(activateButton);
+  }
+}
+
 tr.append(
   nameCell,
   categoryCell,
   licenseCell,
-  historyCell
+  historyCell,
+  actionsCell
 );
 
 tbody.append(tr);
